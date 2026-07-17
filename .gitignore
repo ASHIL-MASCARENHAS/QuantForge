@@ -1,0 +1,30 @@
+# Build directories
+build/
+out/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Compiled Python extensions
+*.pyd
+*.so
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
