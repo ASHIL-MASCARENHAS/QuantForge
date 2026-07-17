@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.25)
 
 project(
     QuantForge
@@ -7,17 +7,19 @@ project(
     LANGUAGES CXX
 )
 
-# ---------------------------------------------------------------------------
-# C++ Standard
-# ---------------------------------------------------------------------------
+# ============================================================================
+# Project Options
+# ============================================================================
 
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
+option(
+    QUANTFORGE_BUILD_TESTS
+    "Build QuantForge unit tests"
+    ON
+)
 
-# ---------------------------------------------------------------------------
-# QuantForge Core Library
-# ---------------------------------------------------------------------------
+# ============================================================================
+# Core Library
+# ============================================================================
 
 add_library(
     quantforge_core
@@ -31,9 +33,15 @@ target_include_directories(
         ${PROJECT_SOURCE_DIR}/cpp/include
 )
 
-# ---------------------------------------------------------------------------
-# Compiler Warnings
-# ---------------------------------------------------------------------------
+target_compile_features(
+    quantforge_core
+    PUBLIC
+        cxx_std_23
+)
+
+# ============================================================================
+# Compiler Configuration
+# ============================================================================
 
 if(MSVC)
 
@@ -56,20 +64,21 @@ else()
 
 endif()
 
-# ---------------------------------------------------------------------------
+# ============================================================================
 # Testing
-# ---------------------------------------------------------------------------
+# ============================================================================
 
-include(CTest)
+if(QUANTFORGE_BUILD_TESTS)
 
-if(BUILD_TESTING)
+    include(CTest)
+    enable_testing()
 
     include(FetchContent)
 
     FetchContent_Declare(
         Catch2
-        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-        GIT_TAG v3.7.1
+        URL
+            https://github.com/catchorg/Catch2/archive/refs/tags/v3.7.1.tar.gz
     )
 
     FetchContent_MakeAvailable(Catch2)
@@ -84,6 +93,38 @@ if(BUILD_TESTING)
         PRIVATE
             quantforge_core
             Catch2::Catch2WithMain
+    )
+
+    target_compile_features(
+        quantforge_tests
+        PRIVATE
+            cxx_std_23
+    )
+
+    if(MSVC)
+
+        target_compile_options(
+            quantforge_tests
+            PRIVATE
+                /W4
+                /permissive-
+        )
+
+    else()
+
+        target_compile_options(
+            quantforge_tests
+            PRIVATE
+                -Wall
+                -Wextra
+                -Wpedantic
+        )
+
+    endif()
+
+    list(
+        APPEND CMAKE_MODULE_PATH
+        ${catch2_SOURCE_DIR}/extras
     )
 
     include(Catch)

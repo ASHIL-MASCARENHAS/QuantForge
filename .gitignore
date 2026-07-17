@@ -1,4 +1,4 @@
-# Build directories
+# CMake build output
 build/
 out/
 
@@ -7,24 +7,23 @@ out/
 *.user
 *.suo
 
-# Python
+# Python virtual environment
 .venv/
+
+# Python cache
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Compiled Python extensions
+# Native Python extensions
 *.pyd
 *.so
 
-# CMake
+# CMake generated files
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
 
-# OS
+# Operating system
 .DS_Store
 Thumbs.db
-
-# IDE
-.vscode/
