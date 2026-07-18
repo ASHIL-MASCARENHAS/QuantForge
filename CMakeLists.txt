@@ -25,6 +25,7 @@ add_library(
     quantforge_core
     STATIC
     cpp/src/version.cpp
+    cpp/src/black_scholes_pricer.cpp
 )
 
 target_include_directories(
@@ -86,6 +87,8 @@ if(QUANTFORGE_BUILD_TESTS)
     add_executable(
         quantforge_tests
         tests/cpp/test_version.cpp
+        tests/cpp/test_normal_distribution.cpp
+        tests/cpp/test_black_scholes_pricer.cpp
     )
 
     target_link_libraries(
