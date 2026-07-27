@@ -20,12 +20,15 @@ option(
 # ============================================================================
 # Core Library
 # ============================================================================
-
 add_library(
     quantforge_core
     STATIC
     cpp/src/version.cpp
+    cpp/src/black_scholes.cpp
     cpp/src/black_scholes_pricer.cpp
+    cpp/src/root_finding.cpp
+    cpp/src/greeks.cpp
+    cpp/src/finite_difference_greeks.cpp
 )
 
 target_include_directories(
@@ -88,7 +91,14 @@ if(QUANTFORGE_BUILD_TESTS)
         quantforge_tests
         tests/cpp/test_version.cpp
         tests/cpp/test_normal_distribution.cpp
+        tests/cpp/test_black_scholes_math.cpp
+        tests/cpp/test_black_scholes_pricing.cpp
         tests/cpp/test_black_scholes_pricer.cpp
+        tests/cpp/test_put_call_parity.cpp
+        tests/cpp/test_delta.cpp
+        tests/cpp/test_greek_validation.cpp
+        tests/cpp/test_root_finding.cpp
+        tests/cpp/test_greeks.cpp
     )
 
     target_link_libraries(

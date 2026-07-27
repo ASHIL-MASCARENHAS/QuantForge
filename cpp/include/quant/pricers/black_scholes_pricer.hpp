@@ -1,14 +1,11 @@
 #pragma once
 
-#include <quant/instruments/european_option.hpp>
-#include <quant/models/market_data.hpp>
-#include <quant/pricers/pricing_result.hpp>
+#include <quant/pricers/pricing_engine.hpp>
 
 namespace quantforge
 {
 
-    /// Analytical Black-Scholes option pricer.
-    class BlackScholesPricer
+    class BlackScholesPricer final : public PricingEngine
     {
     public:
 
@@ -16,7 +13,7 @@ namespace quantforge
         PricingResult price(
             const EuropeanOption& option,
             const MarketData& market
-        ) const noexcept;
+        ) const noexcept override;
     };
 
 } // namespace quantforge
