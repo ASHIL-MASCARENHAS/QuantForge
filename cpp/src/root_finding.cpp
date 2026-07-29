@@ -75,16 +75,6 @@ namespace quantforge::math
             ++iteration)
         {
             const double fx = function(x);
-
-            if (std::abs(fx) < tolerance)
-            {
-                return {
-                    x,
-                    iteration,
-                    RootStatus::Success
-                };
-            }
-
             const double dfx = derivative(x);
 
             if (std::abs(dfx) < 1e-14)
@@ -93,6 +83,15 @@ namespace quantforge::math
                     x,
                     iteration,
                     RootStatus::ZeroDerivative
+                };
+            }
+
+            if (std::abs(fx) < tolerance)
+            {
+                return {
+                    x,
+                    iteration,
+                    RootStatus::Success
                 };
             }
 
