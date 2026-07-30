@@ -29,6 +29,9 @@ add_library(
     cpp/src/root_finding.cpp
     cpp/src/greeks.cpp
     cpp/src/finite_difference_greeks.cpp
+    cpp/src/implied_volatility_solver.cpp
+    cpp/src/binomial_tree_pricer.cpp
+    cpp/src/american_option.cpp
 )
 
 target_include_directories(
@@ -99,6 +102,7 @@ if(QUANTFORGE_BUILD_TESTS)
         tests/cpp/test_greek_validation.cpp
         tests/cpp/test_root_finding.cpp
         tests/cpp/test_greeks.cpp
+        tests/cpp/test_implied_volatility.cpp
     )
 
     target_link_libraries(
