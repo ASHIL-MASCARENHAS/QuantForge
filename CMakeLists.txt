@@ -103,6 +103,9 @@ if(QUANTFORGE_BUILD_TESTS)
         tests/cpp/test_root_finding.cpp
         tests/cpp/test_greeks.cpp
         tests/cpp/test_implied_volatility.cpp
+        tests/cpp/test_american_binomial.cpp
+        tests/cpp/test_american_vs_european.cpp
+        tests/cpp/test_call_equivalence.cpp
     )
 
     target_link_libraries(
