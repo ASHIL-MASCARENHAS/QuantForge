@@ -28,10 +28,10 @@ jobs:
           pip install pybind11
 
       - name: Configure CMake
-        run: |
-          cmake --preset windows-msvc ^
-            -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
         shell: pwsh
+        run: |
+          $pybindDir = python -m pybind11 --cmakedir
+          cmake --preset windows-msvc -Dpybind11_DIR="$pybindDir"
 
       - name: Build
         run: |
