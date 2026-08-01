@@ -15,13 +15,19 @@ namespace
     {
         if (type == quantforge::OptionType::Call)
         {
-            return std::max(stock_price - strike, 0.0);
+            return std::max(
+                stock_price - strike,
+                0.0
+            );
         }
 
-        return std::max(strike - stock_price, 0.0);
+        return std::max(
+            strike - stock_price,
+            0.0
+        );
     }
 
-}
+} // anonymous namespace
 
 namespace quantforge
 {
@@ -36,7 +42,6 @@ namespace quantforge
     PricingResult
         BinomialTreePricer::price(
             const EuropeanOption& option,
-            //const AmericanOption&,
             const MarketData& market
         ) const noexcept
     {
@@ -57,8 +62,11 @@ namespace quantforge
 
         const double growth =
             std::exp(
-                (market.risk_free_rate() -
-                    market.dividend_yield()) * dt
+                (
+                    market.risk_free_rate()
+                    -
+                    market.dividend_yield()
+                    ) * dt
             );
 
         const double p =
@@ -77,11 +85,13 @@ namespace quantforge
         for (std::size_t i = 0; i <= steps_; ++i)
         {
             const double stock_price =
-                market.spot() *
+                market.spot()
+                *
                 std::pow(
                     u,
                     static_cast<double>(steps_ - i)
-                ) *
+                )
+                *
                 std::pow(
                     d,
                     static_cast<double>(i)
@@ -100,21 +110,28 @@ namespace quantforge
                 -market.risk_free_rate() * dt
             );
 
-        for (std::size_t step = steps_; step > 0; --step)
+        for (std::size_t step = steps_;
+            step > 0;
+            --step)
         {
-            for (std::size_t i = 0; i < step; ++i)
+            for (std::size_t i = 0;
+                i < step;
+                ++i)
             {
                 option_values[i] =
                     discount *
                     (
                         p * option_values[i]
                         +
-                        (1.0 - p) * option_values[i + 1]
+                        (1.0 - p) *
+                        option_values[i + 1]
                         );
             }
         }
 
-        result.price = option_values.front();
+        result.price =
+            option_values.front();
+
         return result;
     }
 
