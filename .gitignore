@@ -7,6 +7,8 @@ out/
 *.user
 *.suo
 
+.vscode/
+
 # Python virtual environment
 .venv/
 
@@ -27,3 +29,11 @@ cmake_install.cmake
 # Operating system
 .DS_Store
 Thumbs.db
+
+*.obj
+*.lib
+*.exp
+*.ilk
+*.pdb
+
+*.user

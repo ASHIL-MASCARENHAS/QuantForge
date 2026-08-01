@@ -1,5 +1,6 @@
 import requests
 import streamlit as st
+from config import API_URL
 
 st.set_page_config(
     page_title="QuantForge",
@@ -65,13 +66,14 @@ payload = {
 if st.button("Calculate"):
 
     price = requests.post(
-        "http://127.0.0.1:8000/price",
+        f"{API_URL}/price",
         json=payload,
         timeout=5,
     ).json()
 
+
     greeks = requests.post(
-        "http://127.0.0.1:8000/greeks",
+        f"{API_URL}/greeks",
         json=payload,
         timeout=5,
     ).json()
