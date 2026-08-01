@@ -1,87 +1,126 @@
 # QuantForge
-A high-performance derivatives pricing and risk analytics engine built with modern C++23, with Python interoperability through pybind11 and deployment through FastAPI.
 
-> **Status:** Under active development.
+> A modern **C++23 quantitative finance library** featuring analytical and numerical option pricing models, Python bindings via **pybind11**, a **FastAPI** REST service, and an interactive **Streamlit** dashboard.
+
+---
 
 ## Overview
-QuantForge is a quantitative finance engineering project focused on the design and implementation of numerical methods for derivatives pricing and risk analysis. The core pricing infrastructure is implemented in modern C++23, while Python is used as an interoperability and application layer for API access and interactive analytics.
 
-The project is designed to explore the intersection of:
-* Quantitative finance
-* Financial mathematics
-* Numerical methods
-* Modern C++
-* Performance engineering
-* Python/C++ interoperability
+QuantForge is an educational and engineering-focused quantitative finance library designed to demonstrate modern software architecture alongside numerical methods used in derivatives pricing.
 
-## Planned Architecture
-```text
-Streamlit Dashboard
-        |
-        | HTTP / JSON
-        v
- FastAPI Service
-        |
-        | pybind11
-        v
-C++23 QuantForge Engine
-        +-- Instruments
-        +-- Pricing Models
-        +-- Pricing Engines
-        +-- Greeks & Risk
-        +-- Numerical Methods
-        +-- Calibration
+The project combines:
+
+- Modern C++23
+- Object-oriented design
+- Financial engineering
+- Numerical methods
+- Python interoperability
+- REST APIs
+- Interactive visualization
+- Automated testing and continuous integration
+
+Rather than being a collection of pricing formulas, QuantForge is structured as a modular pricing engine that can grow into a larger quantitative research and risk analytics framework.
+
+---
+
+## Features
+
+### Pricing Models
+
+- Black–Scholes analytical pricing
+- Cox–Ross–Rubinstein Binomial Tree
+
+### Risk Analytics
+
+- Analytical Greeks
+- Finite Difference Greeks validation
+- Implied Volatility Solver
+
+### Engineering
+
+- Modern C++23
+- CMake build system
+- Catch2 unit testing
+- GitHub Actions CI
+
+### Python
+
+- pybind11 bindings
+- FastAPI REST API
+- Streamlit dashboard
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+
+A[Streamlit Dashboard]
+
+A --> B[FastAPI REST API]
+
+B --> C[pybind11]
+
+C --> D[QuantForge Core]
+
+D --> E[Black-Scholes]
+
+D --> F[Binomial Tree]
+
+D --> G[Greeks]
+
+D --> H[Implied Volatility]
 ```
 
-### Planned Pricing Methods
-* Black-Scholes-Merton analytical pricing
-* Cox-Ross-Rubinstein binomial trees
-* Monte Carlo simulation
-* Variance reduction techniques
-* Finite-difference methods
-* Crank-Nicolson pricing
-
-### Planned Risk Analytics
-* Delta
-* Gamma
-* Vega
-* Theta
-* Rho
-* Implied volatility
+---
 
 ## Technology Stack
 
-* **Core Engine:** C++23, CMake
-* **Python Interoperability:** pybind11
-* **API:** FastAPI
-* **Interactive Analytics:** Streamlit
-* **Testing:** CTest (C++ unit testing framework), pytest
+| Layer | Technology |
+|--------|------------|
+| Core Library | C++23 |
+| Build System | CMake |
+| Testing | Catch2 |
+| Python Bindings | pybind11 |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| Continuous Integration | GitHub Actions |
 
-## Project Structure
-```text
-QuantForge/
-├── cpp/
-│   ├── include/
-│   │   └── quant/
-│   │       ├── instruments/
-│   │       ├── models/
-│   │       ├── pricers/
-│   │       ├── math/
-│   │       └── risk/
-│   └── src/
-├── bindings/
-├── python/
-│   ├── api/
-│   └── dashboard/
-├── tests/
-│   ├── cpp/
-│   └── python/
-├── benchmarks/
-└── docs/
-```
+---
 
-## Development Roadmap
-The project is being developed incrementally, beginning with analytical European option pricing and progressing toward numerical pricing methods, risk analytics, Python interoperability, benchmarking, and deployment.
+## Current Project Status
+
+### Completed
+
+- Modern C++ pricing engine
+- Black–Scholes model
+- Binomial Tree model
+- Greeks
+- Implied Volatility Solver
+- Python bindings
+- REST API
+- Streamlit dashboard
+- Automated CI
+- Comprehensive unit tests
+
+### In Progress
+
+- Professional documentation
+- Benchmarks
+- Cross-platform builds
+- Docker deployment
+
+### Planned
+
+- Monte Carlo pricing
+- Asian options
+- Barrier options
+- Local volatility models
+- Heston model
+- Calibration framework
+
+---
 
 ## References
 The mathematical and implementation foundations of this project are primarily informed by:
