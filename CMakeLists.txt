@@ -32,6 +32,8 @@ add_library(
     cpp/src/implied_volatility_solver.cpp
     cpp/src/binomial_tree_pricer.cpp
     cpp/src/american_option.cpp
+    cpp/src/benchmark_runner.cpp
+    cpp/src/csv_writer.cpp
 )
 
 target_include_directories(
