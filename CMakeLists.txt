@@ -47,6 +47,39 @@ target_compile_features(
 )
 
 # ============================================================================
+# Python / pybind11
+# ============================================================================
+
+set(PYBIND11_FINDPYTHON ON)
+
+find_package(
+    Python
+    REQUIRED
+    COMPONENTS
+        Interpreter
+        Development
+)
+
+find_package(pybind11 CONFIG REQUIRED)
+
+pybind11_add_module(
+    quantforge
+    python/bindings.cpp
+)
+
+target_link_libraries(
+    quantforge
+    PRIVATE
+        quantforge_core
+)
+
+target_compile_features(
+    quantforge
+    PRIVATE
+        cxx_std_23
+)
+
+# ============================================================================
 # Compiler Configuration
 # ============================================================================
 
