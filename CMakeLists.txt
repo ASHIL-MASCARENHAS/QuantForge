@@ -189,3 +189,17 @@ if(QUANTFORGE_BUILD_TESTS)
     )
 
 endif()
+
+add_executable(
+    quantforge_benchmarks
+    benchmarks/main.cpp
+    benchmarks/benchmark_black_scholes.cpp
+    benchmarks/benchmark_binomial.cpp
+    benchmarks/benchmark_convergence.cpp
+)
+
+target_link_libraries(
+    quantforge_benchmarks
+    PRIVATE
+    quantforge_core
+)

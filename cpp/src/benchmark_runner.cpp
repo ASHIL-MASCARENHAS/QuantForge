@@ -8,9 +8,17 @@
 namespace quantforge
 {
 
+    BenchmarkRunner::BenchmarkRunner(
+        std::size_t warmup,
+        std::size_t measurements
+    )
+        : warmup_iterations_(warmup),
+        measurement_iterations_(measurements)
+    {
+    }
+
     BenchmarkResult BenchmarkRunner::run(
-        const BenchmarkCase& benchmark,
-        std::size_t iterations
+        const BenchmarkCase& benchmark
     ) const
     {
         using clock = std::chrono::steady_clock;
@@ -18,13 +26,21 @@ namespace quantforge
 
         BenchmarkResult result{};
         result.name = benchmark.name;
-        result.iterations = iterations;
+        result.iterations =
+            measurement_iterations_;
 
         double total = 0.0;
         double minimum = std::numeric_limits<double>::max();
         double maximum = 0.0;
 
-        for (std::size_t i = 0; i < iterations; ++i)
+        for (std::size_t i = 0;
+            i < warmup_iterations_;
+            ++i)
+        {
+            benchmark.task();
+        }
+
+        for (std::size_t i = 0; i < measurement_iterations_; ++i)
         {
             const auto start = clock::now();
 
@@ -43,7 +59,9 @@ namespace quantforge
 
         result.average_microseconds =
             total /
-            static_cast<double>(iterations);
+            static_cast<double>(
+                measurement_iterations_
+                );
 
         result.minimum_microseconds = minimum;
         result.maximum_microseconds = maximum;

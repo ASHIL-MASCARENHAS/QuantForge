@@ -1,5 +1,7 @@
 fastapi
 uvicorn
-pydantic
-requests
+streamlit
+numpy
+pandas
 pybind11
+python-multipart

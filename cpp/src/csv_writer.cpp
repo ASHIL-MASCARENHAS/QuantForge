@@ -17,7 +17,10 @@ namespace quantforge
             << "Iterations,"
             << "Average(us),"
             << "Minimum(us),"
-            << "Maximum(us)\n";
+            << "Maximum(us),"
+            << "Value,"
+            << "Reference,"
+            << "Absolute Error\n";
 
         for (const auto& r : results)
         {
@@ -26,7 +29,10 @@ namespace quantforge
                 << r.iterations << ','
                 << r.average_microseconds << ','
                 << r.minimum_microseconds << ','
-                << r.maximum_microseconds
+                << r.maximum_microseconds << ','
+                << r.value << ','
+                << r.reference << ','
+                << r.absolute_error
                 << '\n';
         }
     }

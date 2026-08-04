@@ -1,7 +1,7 @@
 #pragma once
 
-#include <string>
 #include <cstddef>
+#include <string>
 
 namespace quantforge
 {
@@ -10,13 +10,19 @@ namespace quantforge
     {
         std::string name;
 
+        std::size_t steps{};
+        std::size_t iterations{};
+
         double average_microseconds{};
+        double median_microseconds{};
+        double stddev_microseconds{};
 
         double minimum_microseconds{};
-
         double maximum_microseconds{};
 
-        std::size_t iterations{};
+        double value{};
+        double reference{};
+        double absolute_error{};
     };
 
 }
