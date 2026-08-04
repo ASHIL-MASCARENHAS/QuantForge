@@ -29,9 +29,11 @@ namespace quantforge
         result.iterations =
             measurement_iterations_;
 
-        double total = 0.0;
-        double minimum = std::numeric_limits<double>::max();
-        double maximum = 0.0;
+        std::vector<double> samples;
+
+        samples.reserve(
+            measurement_iterations_
+        );
 
         for (std::size_t i = 0;
             i < warmup_iterations_;
@@ -51,17 +53,34 @@ namespace quantforge
             const double elapsed =
                 microseconds(end - start).count();
 
-            total += elapsed;
-
-            minimum = std::min(minimum, elapsed);
-            maximum = std::max(maximum, elapsed);
+            samples.push_back(elapsed);
         }
+
+        const double total =
+            std::accumulate(
+                samples.begin(),
+                samples.end(),
+                0.0
+            );
 
         result.average_microseconds =
             total /
             static_cast<double>(
-                measurement_iterations_
+                samples.size()
                 );
+
+        const auto
+            [min_it, max_it] =
+            std::minmax_element(
+                samples.begin(),
+                samples.end()
+            );
+
+        result.minimum_microseconds =
+            *min_it;
+
+        result.maximum_microseconds =
+            *max_it;
 
         result.minimum_microseconds = minimum;
         result.maximum_microseconds = maximum;
