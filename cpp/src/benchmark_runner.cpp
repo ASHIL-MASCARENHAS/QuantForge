@@ -82,9 +82,6 @@ namespace quantforge
         result.maximum_microseconds =
             *max_it;
 
-        result.minimum_microseconds = minimum;
-        result.maximum_microseconds = maximum;
-
         return result;
     }
 
