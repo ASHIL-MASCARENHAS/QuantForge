@@ -4,6 +4,62 @@
 #include <chrono>
 #include <limits>
 #include <numeric>
+#include <cmath>
+
+namespace
+{
+
+    double median(
+        std::vector<double> values
+    )
+    {
+        std::sort(
+            values.begin(),
+            values.end()
+        );
+
+        const std::size_t middle =
+            values.size() / 2;
+
+        if (values.size() % 2 == 0)
+        {
+            return (
+                values[middle - 1]
+                +
+                values[middle]
+                ) / 2.0;
+        }
+
+        return values[middle];
+    }
+
+    double standard_deviation(
+        const std::vector<double>& samples,
+        double mean
+    )
+    {
+        double variance = 0.0;
+
+        for (double value : samples)
+        {
+            const double diff =
+                value - mean;
+
+            variance +=
+                diff * diff;
+        }
+
+        variance /=
+            static_cast<double>(
+                samples.size()
+                );
+
+        return std::sqrt(
+            variance
+        );
+    }
+
+}
 
 namespace quantforge
 {
@@ -81,6 +137,15 @@ namespace quantforge
 
         result.maximum_microseconds =
             *max_it;
+
+        result.median_microseconds =
+            median(samples);
+
+        result.standard_deviation_microseconds =
+            standard_deviation(
+                samples,
+                result.average_microseconds
+            );
 
         return result;
     }

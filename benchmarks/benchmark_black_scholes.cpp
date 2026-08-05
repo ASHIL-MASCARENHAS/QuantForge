@@ -48,6 +48,16 @@ namespace quantforge
                 benchmark
             );
 
+        auto pricing =
+            pricer.price(
+                option,
+                market
+            );
+
+        result.value = pricing.price;
+        result.reference = pricing.price;
+        result.absolute_error = 0.0;
+
         std::cout
             << "Model: "
             << result.name

@@ -9,7 +9,52 @@ st.set_page_config(
 )
 
 st.title("📈 QuantForge")
-st.subheader("Modern C++23 Option Pricing Engine")
+
+st.markdown(
+"""
+### Modern C++23 Quantitative Finance Library
+
+Analytical and numerical pricing of European options through a modular C++ engine,
+exposed via Python bindings, FastAPI, and an interactive Streamlit dashboard.
+"""
+)
+
+st.divider()
+
+with st.sidebar:
+
+    st.title("📈 QuantForge")
+
+    st.markdown(
+        """
+        **Modern C++23 Quantitative Finance Library**
+
+        ---
+        ### Stack
+
+        - Modern C++23
+        - pybind11
+        - FastAPI
+        - Streamlit
+
+        ---
+        ### Models
+
+        - Black–Scholes
+        - Binomial Tree
+
+        ---
+        ### APIs
+
+        ✔ REST API
+
+        ✔ Python Bindings
+
+        ✔ Benchmark Framework
+        """
+    )
+
+st.subheader("Market Parameters")
 
 col1, col2 = st.columns(2)
 
@@ -63,22 +108,61 @@ payload = {
     "is_call": option_type == "Call"
 }
 
-if st.button("Calculate"):
+if st.button("🚀 Price Option", width="stretch"):
 
-    price = requests.post(
-        f"{API_URL}/price",
-        json=payload,
-        timeout=5,
-    ).json()
+    try:
 
+        price = requests.post(
+            f"{API_URL}/price",
+            json=payload,
+            timeout=5,
+        )
 
-    greeks = requests.post(
-        f"{API_URL}/greeks",
-        json=payload,
-        timeout=5,
-    ).json()
+        price.raise_for_status()
 
-    st.success("Pricing Complete")
+        greeks = requests.post(
+            f"{API_URL}/greeks",
+            json=payload,
+            timeout=5,
+        )
+
+        greeks.raise_for_status()
+
+        price = price.json()
+        greeks = greeks.json()
+
+    except requests.exceptions.ConnectionError:
+
+        st.error(
+            "❌ Unable to connect to the QuantForge API.\n\n"
+            "Please make sure the FastAPI server is running."
+        )
+
+        st.stop()
+
+    except requests.exceptions.Timeout:
+
+        st.error(
+            "⌛ The request timed out."
+        )
+
+        st.stop()
+
+    except requests.exceptions.HTTPError as e:
+
+        st.error(
+            f"HTTP Error: {e}"
+        )
+
+        st.stop()
+
+    except Exception as e:
+
+        st.error(
+            f"Unexpected error:\n{e}"
+        )
+
+        st.stop()
 
     c1, c2 = st.columns(2)
 
@@ -96,9 +180,11 @@ if st.button("Calculate"):
             f"{greeks['delta']:.6f}"
         )
 
+    st.success("Pricing completed successfully.")
+
     st.divider()
 
-    g1, g2, g3 = st.columns(3)
+    g1, g2, g3, g4 = st.columns(4)
 
     g1.metric(
         "Gamma",
@@ -115,7 +201,13 @@ if st.button("Calculate"):
         f"{greeks['vega']:.6f}"
     )
 
-    st.metric(
+    g4.metric(
         "Rho",
         f"{greeks['rho']:.6f}"
     )
+
+st.divider()
+
+st.caption(
+    "QuantForge • Modern C++23 • FastAPI • pybind11 • Streamlit"
+)

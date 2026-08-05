@@ -16,6 +16,8 @@ namespace quantforge
             << "Model,"
             << "Iterations,"
             << "Average(us),"
+            << "Median(us),"
+            << "Standard Deviation(us),"
             << "Minimum(us),"
             << "Maximum(us),"
             << "Value,"
@@ -28,6 +30,7 @@ namespace quantforge
                 << r.name << ','
                 << r.iterations << ','
                 << r.average_microseconds << ','
+				<< r.median_microseconds << ','
                 << r.minimum_microseconds << ','
                 << r.maximum_microseconds << ','
                 << r.value << ','

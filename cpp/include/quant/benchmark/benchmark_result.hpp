@@ -16,6 +16,7 @@ namespace quantforge
         double average_microseconds{};
         double median_microseconds{};
         double stddev_microseconds{};
+        double standard_deviation_microseconds{};
 
         double minimum_microseconds{};
         double maximum_microseconds{};
