@@ -2,6 +2,8 @@
   <img src="assets/banner.png" alt="QuantForge Banner" width="100%">
 </p>
 
+![Release](https://img.shields.io/github/v/release/ASHIL-MASCARENHAS/QuantForge)
+
 # QuantForge
 
 > A Modern C++23 Quantitative Finance Library for Derivatives Pricing, Risk Analytics, and Numerical Methods.
@@ -109,27 +111,6 @@ Current Release
 </p>
 
 QuantForge follows a layered architecture that separates financial models, numerical methods, APIs, and user interfaces into independent modules.
-
-```text
-                    Streamlit Dashboard
-                           │
-                           ▼
-                     FastAPI REST API
-                           │
-                           ▼
-                  Python Bindings (pybind11)
-                           │
-                           ▼
-               Modern C++23 Pricing Engine
-        ┌──────────────────┼──────────────────┐
-        │                  │                  │
-        ▼                  ▼                  ▼
- Black–Scholes      Binomial Tree      Greeks Engine
-        │                  │                  │
-        └──────────────────┼──────────────────┘
-                           ▼
-               Financial Instruments & Market Data
-```
 
 This separation allows the pricing engine to remain completely independent from the user interface, making it reusable across command-line applications, Python scripts, REST services, and future graphical frontends.
 
