@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="QuantForge Banner" width="100%">
+</p>
+
 # QuantForge
 
 > A Modern C++23 Quantitative Finance Library for Derivatives Pricing, Risk Analytics, and Numerical Methods.
@@ -99,6 +103,10 @@ Current Release
 - Docker support
 
 ## Architecture
+
+<p align="center">
+  <img src="assets/architecture.svg" width="850">
+</p>
 
 QuantForge follows a layered architecture that separates financial models, numerical methods, APIs, and user interfaces into independent modules.
 
@@ -205,6 +213,12 @@ The dual implementation enables validation of analytical results against numeric
 
 ## Benchmark Framework
 
+### Benchmark Explorer
+
+<p align="center">
+  <img src="assets/benchmark.png" width="900">
+</p>
+
 QuantForge includes a lightweight benchmarking framework for evaluating pricing algorithms.
 
 Current benchmarks include:
@@ -258,6 +272,12 @@ print(price.price)
 The same C++ implementation powers the Python API, REST API, and Streamlit dashboard, ensuring consistent numerical results across all interfaces.
 
 ## REST API
+
+### Swagger UI
+
+<p align="center">
+  <img src="assets/swagger.png" width="900">
+</p>
 
 QuantForge exposes its pricing engine through a FastAPI backend.
 
@@ -331,6 +351,12 @@ Interactive API documentation is available through FastAPI's Swagger UI.
 
 ## Streamlit Dashboard
 
+### Dashboard
+
+<p align="center">
+  <img src="assets/dashboard.png" width="900">
+</p>
+
 The project includes an interactive dashboard built with Streamlit.
 
 Current functionality includes:
@@ -343,6 +369,12 @@ Current functionality includes:
 - CSV export
 
 The dashboard communicates with the FastAPI backend while all pricing calculations are executed by the underlying Modern C++23 engine.
+
+### Benchmark Explorer
+
+<p align="center">
+  <img src="assets/benchmark.png" width="900">
+</p>
 
 ## Building from Source
 
